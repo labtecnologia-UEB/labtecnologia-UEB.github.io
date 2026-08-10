@@ -165,14 +165,14 @@
     <span class="inline-flex items-center gap-1 whitespace-nowrap"><span class="w-2.5 h-2.5 rounded-sm bg-rose-400"></span>CONV-*</span>
     <span class="inline-flex items-center gap-1 whitespace-nowrap"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-400"></span>SDOCEN</span>
     <span class="inline-flex items-center gap-1 whitespace-nowrap"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>PB-*</span>
-    <span class="ml-3 text-slate-500 uppercase tracking-wider font-semibold whitespace-nowrap">Tipo:</span>
+    <span class="ml-3 text-slate-500 uppercase tracking-wider font-semibold whitespace-nowrap">Tipo (TO):</span>
     <span class="inline-flex items-center gap-1 whitespace-nowrap">
       <span class="w-4 h-4 rounded-sm border border-slate-300" style="background-color:#FBF7EE;background-image:repeating-linear-gradient(45deg,#F1E9D2 0,#F1E9D2 1px,#FBF7EE 1px,#FBF7EE 7px);"></span>
-      Intensivo
+      Intensiva (IN/NI/IR)
     </span>
     <span class="inline-flex items-center gap-1 whitespace-nowrap">
       <span class="w-4 h-4 rounded-sm border border-slate-300 bg-white"></span>
-      Normal
+      Normal (NO)
     </span>
   </div>
 </div>
@@ -189,7 +189,7 @@
 
 <!-- FOOTER -->
 <footer class="text-center py-3 text-[10px] text-slate-400 border-t border-gray-200 mt-4">
-  Datos depurados de los PDF oficiales del CPD · Santa Cruz · 30 Jun 2026 · Universidad Evangélica Boliviana
+  Datos depurados de los PDF oficiales del CPD · Santa Cruz · 05 Ago 2026 · Universidad Evangélica Boliviana
 </footer>
 
 <script>
@@ -202,336 +202,245 @@
 // Cada sesión se clasifica por turno según su propia hora de inicio.
 // =========================================================================
 const RAW = [
-  // ============ ELM — Ingeniería Electromecánica ============
-  // Lunes
-  {c:'ELM', s:'1, 2', sg:'MAT112', g:'M1', n:'CALCULO I', d:'NO VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-11:15', a:'CONV-3'},
-  {c:'ELM', s:'1, 2', sg:'MAT112', g:'M1', n:'CALCULO I', d:'NO VERA ROBERTO CARLOS', dia:'Lun', h:'11:30-12:15', a:'CONV-3'},
-  {c:'ELM', s:'3, 4', sg:'ELM224', g:'M1', n:'MECANICA RACIONAL', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'08:00-10:30', a:'PA-240'},
-  {c:'ELM', s:'3, 4', sg:'ELM224', g:'M1', n:'MECANICA RACIONAL', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'10:30-11:15', a:'PA-240'},
-  {c:'ELM', s:'4, 5', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-10:30', a:'PA-240'},
-  {c:'ELM', s:'4, 5', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Lun', h:'10:30-12:15', a:'PA-240'},
-  {c:'ELM', s:'5, 6', sg:'IEM334', g:'N1', n:'TALLER MECANICO I SIPES IV', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'18:00-18:45', a:'LT-201'},
-  {c:'ELM', s:'5, 6', sg:'IEM334', g:'N1', n:'TALLER MECANICO I SIPES IV', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'19:00-22:15', a:'LT-201'},
-  {c:'ELM', s:'Elec.', sg:'ELT336', g:'N1', n:'MICRO CONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Lun', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELM', s:'Elec.', sg:'ELT336', g:'N1', n:'MICRO CONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Lun', h:'20:45-22:15', a:'LA-GEN'},
-  // Martes
-  {c:'ELM', s:'1', sg:'ELT111', g:'M1', n:'MEDIDAS ELECT. Y ELECTRONICAS', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Mar', h:'08:00-11:15', a:'LT-203'},
-  {c:'ELM', s:'1', sg:'ELT111', g:'M1', n:'MEDIDAS ELECT. Y ELECTRONICAS', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Mar', h:'11:30-12:15', a:'LT-203'},
-  {c:'ELM', s:'1, 2', sg:'GLC112', g:'M3', n:'PROYECTO DE VIDA', d:'IN MORALES DE ROCHA LISBETH', dia:'Mar', h:'08:00-12:15', a:'PA-237'},
-  {c:'ELM', s:'1, 2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Mar', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'ELM', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'08:00-11:15', a:'OF-ELT'},
-  {c:'ELM', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'11:30-12:15', a:'OF-ELT'},
-  {c:'ELM', s:'3, 4', sg:'ELM222', g:'M1', n:'CIENCIA DE LOS MATERIALES', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Mar', h:'08:00-11:15', a:'LA-FIS'},
-  {c:'ELM', s:'3, 4', sg:'ELM222', g:'M1', n:'CIENCIA DE LOS MATERIALES', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Mar', h:'11:30-12:15', a:'LA-FIS'},
-  {c:'ELM', s:'1, 2', sg:'GLC112', g:'T1', n:'PROYECTO DE VIDA', d:'IN SANCHEZ CALLAU EDUARDO U', dia:'Mar', h:'13:45-18:00', a:'CONV-3'},
-  {c:'ELM', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', d:'NO LOPEZ MENDEZ JAIME', dia:'Mar', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELM', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', d:'NO LOPEZ MENDEZ JAIME', dia:'Mar', h:'20:45-21:30', a:'LA-GEN'},
-  {c:'ELM', s:'7', sg:'GIE431', g:'N2', n:'METODOS DE INVESTIGACION', d:'NO QUIROGA BONILLA GONZALO', dia:'Mar', h:'18:00-20:30', a:'OF-ELT'},
-  {c:'ELM', s:'7', sg:'GIE431', g:'N2', n:'METODOS DE INVESTIGACION', d:'NO QUIROGA BONILLA GONZALO', dia:'Mar', h:'20:45-22:15', a:'OF-ELT'},
-  {c:'ELM', s:'Elec.', sg:'ELT334', g:'N1', n:'SEGURIDAD INDUSTRIAL', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Mar', h:'18:00-22:15', a:'LA-FIS'},
-  // Miércoles
-  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-09:30', a:'LA-FIS'},
-  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'10:30-12:15', a:'LA-FIS'},
-  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'12:15-13:00', a:'LA-FIS'},
-  {c:'ELM', s:'1, 2', sg:'IEM111', g:'M2', n:'TALLER ELECTRICO I SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:00-08:45', a:'LA-GEN'},
-  {c:'ELM', s:'1, 2', sg:'IEM111', g:'M2', n:'TALLER ELECTRICO I SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:45-09:30', a:'LA-GEN'},
-  {c:'ELM', s:'1, 2', sg:'IEM111', g:'M2', n:'TALLER ELECTRICO I SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'10:30-12:15', a:'LA-GEN'},
-  {c:'ELM', s:'3, 4', sg:'ELT227', g:'M1', n:'PROYECTOS ELECTRICOS', d:'NO FRANCO MALGOR JORGE YIMM', dia:'Mie', h:'08:00-09:30', a:'LT-202'},
-  {c:'ELM', s:'3, 4', sg:'ELT227', g:'M1', n:'PROYECTOS ELECTRICOS', d:'NO FRANCO MALGOR JORGE YIMM', dia:'Mie', h:'10:30-11:15', a:'LT-202'},
-  {c:'ELM', s:'3, 4', sg:'ELT227', g:'M1', n:'PROYECTOS ELECTRICOS', d:'NO FRANCO MALGOR JORGE YIMM', dia:'Mie', h:'11:30-13:00', a:'LT-202'},
-  {c:'ELM', s:'4, 5', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-12:15', a:'PA-240'},
-  {c:'ELM', s:'6, 7', sg:'GIO232', g:'M4', n:'IDIOMA NATIVO 3', d:'NI VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'08:00-09:30', a:'PA-236'},
-  {c:'ELM', s:'6, 7', sg:'GIO232', g:'M4', n:'IDIOMA NATIVO 3', d:'NI VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'10:30-12:15', a:'PA-236'},
-  {c:'ELM', s:'6, 7', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO 3', d:'NI ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'13:45-15:30', a:'PA-238'},
-  {c:'ELM', s:'6, 7', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO 3', d:'NI ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'16:30-18:00', a:'PA-238'},
-  {c:'ELM', s:'6, 7', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO 3', d:'NI MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'18:00-19:45', a:'PA-223'},
-  {c:'ELM', s:'6, 7', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO 3', d:'NI MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'20:45-22:15', a:'PA-223'},
-  {c:'ELM', s:'8', sg:'GIE442', g:'N2', n:'SEMINARIO DE GRADO', d:'NO QUIROGA BONILLA GONZALO', dia:'Mie', h:'17:15-19:45', a:'PA-240'},
-  {c:'ELM', s:'8', sg:'GIE442', g:'N2', n:'SEMINARIO DE GRADO', d:'NO QUIROGA BONILLA GONZALO', dia:'Mie', h:'20:45-21:30', a:'PA-240'},
-  {c:'ELM', s:'8', sg:'GIE442', g:'N2', n:'SEMINARIO DE GRADO', d:'NO QUIROGA BONILLA GONZALO', dia:'Mie', h:'21:30-22:15', a:'PA-240'},
-  {c:'ELM', s:'Elec.', sg:'ELT336', g:'N1', n:'MICRO CONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Mie', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELM', s:'Elec.', sg:'ELT336', g:'N1', n:'MICRO CONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Mie', h:'20:45-22:15', a:'LA-GEN'},
-  // Jueves
-  {c:'ELM', s:'1, 2', sg:'GLC112', g:'M3', n:'PROYECTO DE VIDA', d:'IN MORALES DE ROCHA LISBETH', dia:'Jue', h:'08:00-12:15', a:'PA-237'},
-  {c:'ELM', s:'1, 2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Jue', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'ELM', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Jue', h:'08:00-11:15', a:'OF-ING'},
-  {c:'ELM', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Jue', h:'11:30-12:15', a:'OF-ING'},
-  {c:'ELM', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', d:'IR ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'08:00-12:15', a:'SDOCEN'},
-  {c:'ELM', s:'2, 3', sg:'INF112', g:'M2', n:'PROGRAMACION II', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Jue', h:'08:00-10:30', a:'LT-204'},
-  {c:'ELM', s:'2, 3', sg:'INF112', g:'M2', n:'PROGRAMACION II', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Jue', h:'10:30-12:15', a:'LT-204'},
-  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M1', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'08:00-11:15', a:'OF-ELT'},
-  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M1', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'11:30-12:15', a:'OF-ELT'},
-  {c:'ELM', s:'4, 7', sg:'ELM223', g:'M1', n:'DIBUJO TECNICO COMPUTARIZADO', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'08:00-10:30', a:'LT-201'},
-  {c:'ELM', s:'4, 7', sg:'ELM223', g:'M1', n:'DIBUJO TECNICO COMPUTARIZADO', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'10:30-12:15', a:'LT-201'},
-  {c:'ELM', s:'1, 2', sg:'GLC112', g:'T1', n:'PROYECTO DE VIDA', d:'IN SANCHEZ CALLAU EDUARDO U', dia:'Jue', h:'13:45-18:00', a:'CONV-3'},
-  {c:'ELM', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', d:'IR ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'13:45-14:30', a:'SDOCEN'},
-  {c:'ELM', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', d:'IR ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'14:45-18:00', a:'SDOCEN'},
-  {c:'ELM', s:'5, 6', sg:'ELM332', g:'N1', n:'MAQUINAS TERMICAS', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'18:00-20:30', a:'LT-203'},
-  {c:'ELM', s:'5, 6', sg:'ELM332', g:'N1', n:'MAQUINAS TERMICAS', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'20:45-21:30', a:'LT-203'},
-  {c:'ELM', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', d:'NO OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'19:00-21:30', a:'LA-AUT'},
-  {c:'ELM', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', d:'NO OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'21:30-22:15', a:'LA-AUT'},
-  {c:'ELM', s:'Elec.', sg:'ELT334', g:'N1', n:'SEGURIDAD INDUSTRIAL', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'18:00-22:15', a:'LA-FIS'},
-  // Viernes
-  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Vie', h:'08:00-11:15', a:'SDOCEN'},
-  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Vie', h:'11:30-12:15', a:'SDOCEN'},
-  {c:'ELM', s:'1, 2', sg:'IEM111', g:'M1', n:'TALLER ELECTRICO I SIPES I', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Vie', h:'08:00-08:45', a:'LA-GEN'},
-  {c:'ELM', s:'1, 2', sg:'IEM111', g:'M1', n:'TALLER ELECTRICO I SIPES I', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Vie', h:'08:45-12:15', a:'LA-GEN'},
-  {c:'ELM', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-10:30', a:'LA-FIS'},
-  {c:'ELM', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'10:30-12:15', a:'LA-FIS'},
-  {c:'ELM', s:'3, 4', sg:'IEM223', g:'M1', n:'TALLER ELECTRICO II-SIPES III', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-08:45', a:'LA-RED'},
-  {c:'ELM', s:'3, 4', sg:'IEM223', g:'M1', n:'TALLER ELECTRICO II-SIPES III', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:45-12:15', a:'LA-RED'},
-  {c:'ELM', s:'5, 6', sg:'ELM333', g:'N1', n:'MAQUINAS HIDRAULICAS', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Vie', h:'18:00-20:30', a:'OF-ELM'},
-  {c:'ELM', s:'5, 6', sg:'ELM333', g:'N1', n:'MAQUINAS HIDRAULICAS', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Vie', h:'20:45-22:15', a:'OF-ELM'},
-  {c:'ELM', s:'5, 6', sg:'ELM335', g:'N1', n:'MAQUINAS ELECTRICAS', d:'NO ZUNA SANCHEZ IRWING FRAN', dia:'Vie', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELM', s:'5, 6', sg:'ELM335', g:'N1', n:'MAQUINAS ELECTRICAS', d:'NO ZUNA SANCHEZ IRWING FRAN', dia:'Vie', h:'20:45-21:30', a:'LA-GEN'},
-  // Sábado
-  {c:'ELM', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'08:00-10:30', a:'CC4'},
-  {c:'ELM', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'10:30-12:15', a:'CC4'},
-  {c:'ELM', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Sab', h:'08:00-10:30', a:'LT-204'},
-  {c:'ELM', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Sab', h:'10:30-12:15', a:'LT-204'},
-  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'08:00-11:15', a:'OF-INE'},
-  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'11:30-12:15', a:'OF-INE'},
-  {c:'ELM', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-12:15', a:'LA-FIS'},
-  {c:'ELM', s:'5, 6', sg:'ELM334', g:'N1', n:'ELEMENTOS DE MAQUINAS', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Sab', h:'08:00-10:30', a:'OF-ELM'},
-  {c:'ELM', s:'5, 6', sg:'ELM334', g:'N1', n:'ELEMENTOS DE MAQUINAS', d:'NO SALAS PEÑA MAURICIO ALEJ', dia:'Sab', h:'10:30-12:15', a:'OF-ELM'},
-  {c:'ELM', s:'5, 6', sg:'ELM333', g:'N1', n:'MAQUINAS HIDRAULICAS', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Sab', h:'08:00-12:15', a:'OF-ELM'},
-  {c:'ELM', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', d:'NO QUIROZ BRUNO ALI', dia:'Sab', h:'08:00-10:30', a:'LA-AUT'},
-  {c:'ELM', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', d:'NO QUIROZ BRUNO ALI', dia:'Sab', h:'10:30-12:15', a:'LA-AUT'},
-
-  // ============ INE — Ingeniería de Sistemas ============
-  // Lunes
-  {c:'INE', s:'2, 3', sg:'INF113', g:'M1', n:'ESTRUCTURA DE DATOS I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Lun', h:'08:00-10:30', a:'LT-202'},
-  {c:'INE', s:'2, 3', sg:'INF113', g:'M1', n:'ESTRUCTURA DE DATOS I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Lun', h:'10:30-12:15', a:'LT-202'},
-  {c:'INE', s:'3, 4', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-10:30', a:'PA-240'},
-  {c:'INE', s:'3, 4', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Lun', h:'10:30-12:15', a:'PA-240'},
-  {c:'INE', s:'4, 5', sg:'GIE222', g:'M1', n:'INGLES II', d:'NO ROJAS GONZALES JOSE CARL', dia:'Lun', h:'08:00-11:15', a:'OF-INE'},
-  {c:'INE', s:'4, 5', sg:'GIE222', g:'M1', n:'INGLES II', d:'NO ROJAS GONZALES JOSE CARL', dia:'Lun', h:'11:30-12:15', a:'OF-INE'},
-  {c:'INE', s:'5, 6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'18:00-21:30', a:'LT-202'},
-  {c:'INE', s:'5, 6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'21:30-22:15', a:'LT-202'},
-  {c:'INE', s:'7', sg:'GIE431', g:'N3', n:'METODOS DE INVESTIGACION', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Lun', h:'18:00-20:30', a:'PA-236'},
-  {c:'INE', s:'7', sg:'GIE431', g:'N3', n:'METODOS DE INVESTIGACION', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Lun', h:'20:45-22:15', a:'PA-236'},
-  {c:'INE', s:'Elec.', sg:'TCM436', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
-  {c:'INE', s:'Elec.', sg:'TCM436', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
-  // Martes
-  {c:'INE', s:'1, 2', sg:'GLC112', g:'M3', n:'PROYECTO DE VIDA', d:'IN MORALES DE ROCHA LISBETH', dia:'Mar', h:'08:00-12:15', a:'PA-237'},
-  {c:'INE', s:'1, 2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Mar', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'INE', s:'1, 2', sg:'MAT112', g:'M2', n:'CALCULO I', d:'NO VERA ROBERTO CARLOS', dia:'Mar', h:'08:00-10:30', a:'OF-INE'},
-  {c:'INE', s:'1, 2', sg:'MAT112', g:'M2', n:'CALCULO I', d:'NO VERA ROBERTO CARLOS', dia:'Mar', h:'10:30-12:15', a:'OF-INE'},
-  {c:'INE', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'08:00-10:30', a:'LA-RED'},
-  {c:'INE', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'10:30-12:15', a:'LA-RED'},
-  {c:'INE', s:'5, 6', sg:'GEC333', g:'M1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN ROJAS URQUIETA GERSON RE', dia:'Mar', h:'08:00-11:15', a:'PA-231'},
-  {c:'INE', s:'1, 2', sg:'GLC112', g:'T1', n:'PROYECTO DE VIDA', d:'IN SANCHEZ CALLAU EDUARDO U', dia:'Mar', h:'13:45-18:00', a:'CONV-3'},
-  {c:'INE', s:'5, 6', sg:'GEC333', g:'T2', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN MORALES DE ROCHA LISBETH', dia:'Mar', h:'13:45-17:15', a:'PA-236'},
-  {c:'INE', s:'5, 6', sg:'GEC333', g:'N1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN JIMENEZ CARDONA ANGEL DA', dia:'Mar', h:'19:00-22:15', a:'PA-224'},
-  {c:'INE', s:'5, 6', sg:'IEI334', g:'N1', n:'TALLER DESA. DE SIST. SIPES IV', d:'NO CARDOZO ALACA ALEXANDER', dia:'Mar', h:'18:00-18:45', a:'LT-202'},
-  {c:'INE', s:'5, 6', sg:'IEI334', g:'N1', n:'TALLER DESA. DE SIST. SIPES IV', d:'NO CARDOZO ALACA ALEXANDER', dia:'Mar', h:'19:00-21:30', a:'LT-202'},
-  {c:'INE', s:'7, 8', sg:'TIN443', g:'N1', n:'GESTION DE CALIDAD DEL SOFTW.', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Mar', h:'18:00-21:30', a:'LA-RED'},
-  {c:'INE', s:'7, 8', sg:'TIN443', g:'N1', n:'GESTION DE CALIDAD DEL SOFTW.', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Mar', h:'21:30-22:15', a:'LA-RED'},
-  {c:'INE', s:'7, 8', sg:'RSO447', g:'N2', n:'SEGURIDAD INFORMATICA', d:'IN SAAVEDRA NOGALES ROBERTO', dia:'Mar', h:'18:00-22:15', a:'LA-RED'},
-  // Miércoles
-  {c:'INE', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-09:30', a:'LA-FIS'},
-  {c:'INE', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'10:30-12:15', a:'LA-FIS'},
-  {c:'INE', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'12:15-13:00', a:'LA-FIS'},
-  {c:'INE', s:'1, 2', sg:'IEI111', g:'M2', n:'TALLER ELECTRICO SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:00-08:45', a:'LA-GEN'},
-  {c:'INE', s:'1, 2', sg:'IEI111', g:'M2', n:'TALLER ELECTRICO SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:45-09:30', a:'LA-GEN'},
-  {c:'INE', s:'1, 2', sg:'IEI111', g:'M2', n:'TALLER ELECTRICO SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'10:30-12:15', a:'LA-GEN'},
-  {c:'INE', s:'3, 4', sg:'GIO232', g:'M4', n:'IDIOMA NATIVO', d:'NI VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'08:00-09:30', a:'PA-236'},
-  {c:'INE', s:'3, 4', sg:'GIO232', g:'M4', n:'IDIOMA NATIVO', d:'NI VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'10:30-12:15', a:'PA-236'},
-  {c:'INE', s:'3, 4', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-12:15', a:'PA-240'},
-  {c:'INE', s:'7', sg:'GHE111', g:'SA', n:'ESTR. DE APRENDIZ. Y REDACC.', d:'NO ESCALERA ZAMBRANA DANY', dia:'Mie', h:'08:00-09:30', a:'PB-106'},
-  {c:'INE', s:'7', sg:'GHE111', g:'SA', n:'ESTR. DE APRENDIZ. Y REDACC.', d:'NO ESCALERA ZAMBRANA DANY', dia:'Mie', h:'10:30-12:15', a:'PB-106'},
-  {c:'INE', s:'3, 4', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', d:'NI ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'13:45-15:30', a:'PA-238'},
-  {c:'INE', s:'3, 4', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', d:'NI ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'16:30-18:00', a:'PA-238'},
-  {c:'INE', s:'3, 4', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', d:'NI MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'18:00-19:45', a:'PA-223'},
-  {c:'INE', s:'3, 4', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', d:'NI MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'20:45-22:15', a:'PA-223'},
-  {c:'INE', s:'8', sg:'GIE442', g:'N3', n:'SEMINARIO DE GRADO', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Mie', h:'17:15-19:45', a:'LA-RED'},
-  {c:'INE', s:'8', sg:'GIE442', g:'N3', n:'SEMINARIO DE GRADO', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Mie', h:'20:45-21:30', a:'LA-RED'},
-  {c:'INE', s:'8', sg:'GIE442', g:'N3', n:'SEMINARIO DE GRADO', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Mie', h:'21:30-22:15', a:'LA-RED'},
-  {c:'INE', s:'Elec.', sg:'TCM436', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Mie', h:'18:00-20:30', a:'LA-RED'},
-  // Jueves
-  {c:'INE', s:'1, 2', sg:'GLC112', g:'M3', n:'PROYECTO DE VIDA', d:'IN MORALES DE ROCHA LISBETH', dia:'Jue', h:'08:00-12:15', a:'PA-237'},
-  {c:'INE', s:'1, 2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Jue', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'INE', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Jue', h:'08:00-11:15', a:'OF-ING'},
-  {c:'INE', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Jue', h:'11:30-12:15', a:'OF-ING'},
-  {c:'INE', s:'2, 3', sg:'INF112', g:'M2', n:'PROGRAMACION II', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Jue', h:'08:00-10:30', a:'LT-204'},
-  {c:'INE', s:'2, 3', sg:'INF112', g:'M2', n:'PROGRAMACION II', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Jue', h:'10:30-12:15', a:'LT-204'},
-  {c:'INE', s:'4', sg:'IEI223', g:'N1', n:'TALLER PROG. AVANZ. SIPES III', d:'NO CARDOZO ALACA ALEXANDER', dia:'Jue', h:'08:00-11:15', a:'LT-202'},
-  {c:'INE', s:'4', sg:'IEI223', g:'N1', n:'TALLER PROG. AVANZ. SIPES III', d:'NO CARDOZO ALACA ALEXANDER', dia:'Jue', h:'11:30-12:15', a:'LT-202'},
-  {c:'INE', s:'5, 6', sg:'GEC333', g:'M1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN ROJAS URQUIETA GERSON RE', dia:'Jue', h:'08:00-11:15', a:'PA-231'},
-  {c:'INE', s:'1, 2', sg:'GLC112', g:'T1', n:'PROYECTO DE VIDA', d:'IN SANCHEZ CALLAU EDUARDO U', dia:'Jue', h:'13:45-18:00', a:'CONV-3'},
-  {c:'INE', s:'5, 6', sg:'GEC333', g:'T2', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN MORALES DE ROCHA LISBETH', dia:'Jue', h:'13:45-17:15', a:'PA-236'},
-  {c:'INE', s:'5, 6', sg:'GEC333', g:'N1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN JIMENEZ CARDONA ANGEL DA', dia:'Jue', h:'19:00-22:15', a:'PA-224'},
-  {c:'INE', s:'5, 6', sg:'SIS334', g:'N1', n:'SISTEMAS DE INFORMACION II', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Jue', h:'18:00-21:30', a:'LA-RED'},
-  {c:'INE', s:'5, 6', sg:'SIS334', g:'N1', n:'SISTEMAS DE INFORMACION II', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Jue', h:'21:30-22:15', a:'LA-RED'},
-  {c:'INE', s:'7, 8', sg:'RSO447', g:'N2', n:'SEGURIDAD INFORMATICA', d:'IN SAAVEDRA NOGALES ROBERTO', dia:'Jue', h:'18:00-22:15', a:'LA-RED'},
-  {c:'INE', s:'7, 8', sg:'IEI446', g:'N1', n:'TALL. DESA. SIST. WEB SIPES VI', d:'NO CUELLAR VILLARROEL CARLO', dia:'Jue', h:'18:00-18:45', a:'LT-201'},
-  {c:'INE', s:'7, 8', sg:'IEI446', g:'N1', n:'TALL. DESA. SIST. WEB SIPES VI', d:'NO CUELLAR VILLARROEL CARLO', dia:'Jue', h:'19:00-22:15', a:'LT-201'},
-  // Viernes
-  {c:'INE', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Vie', h:'08:00-11:15', a:'SDOCEN'},
-  {c:'INE', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Vie', h:'11:30-12:15', a:'SDOCEN'},
-  {c:'INE', s:'1, 2', sg:'IEI111', g:'M1', n:'TALLER ELECTRICO SIPES I', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Vie', h:'08:00-08:45', a:'LA-GEN'},
-  {c:'INE', s:'1, 2', sg:'IEI111', g:'M1', n:'TALLER ELECTRICO SIPES I', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Vie', h:'08:45-12:15', a:'LA-GEN'},
-  {c:'INE', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-10:30', a:'LA-FIS'},
-  {c:'INE', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'10:30-12:15', a:'LA-FIS'},
-  {c:'INE', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'18:00-21:30', a:'LT-203'},
-  {c:'INE', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'21:30-22:15', a:'LT-203'},
-  {c:'INE', s:'7, 8', sg:'TIN444', g:'N1', n:'TECNOLOGIA WEB II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Vie', h:'18:00-20:30', a:'LT-202'},
-  {c:'INE', s:'7, 8', sg:'TIN444', g:'N1', n:'TECNOLOGIA WEB II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Vie', h:'20:45-22:15', a:'LT-202'},
-  // Sábado
-  {c:'INE', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'08:00-10:30', a:'CC4'},
-  {c:'INE', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'10:30-12:15', a:'CC4'},
-  {c:'INE', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Sab', h:'08:00-10:30', a:'LT-204'},
-  {c:'INE', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Sab', h:'10:30-12:15', a:'LT-204'},
-  {c:'INE', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'08:00-11:15', a:'OF-INE'},
-  {c:'INE', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'11:30-12:15', a:'OF-INE'},
-  {c:'INE', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-12:15', a:'LA-FIS'},
-  {c:'INE', s:'4, 5', sg:'SIS221', g:'N1', n:'BASES DE DATOS I', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Sab', h:'08:00-10:30', a:'LT-202'},
-  {c:'INE', s:'4, 5', sg:'SIS221', g:'N1', n:'BASES DE DATOS I', d:'NO SAAVEDRA NOGALES ROBERTO', dia:'Sab', h:'10:30-12:15', a:'LT-202'},
-  {c:'INE', s:'6, 7', sg:'MAT337', g:'N1', n:'INVESTIGACION DE OPERACIONES I', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Sab', h:'08:00-10:30', a:'LT-201'},
-  {c:'INE', s:'6, 7', sg:'MAT337', g:'N1', n:'INVESTIGACION DE OPERACIONES I', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Sab', h:'10:30-12:15', a:'LT-201'},
-
-  // ============ ELT — Ingeniería Electrónica ============
-  // Lunes
-  {c:'ELT', s:'1', sg:'MAT112', g:'M1', n:'CALCULO I', d:'NO VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-11:15', a:'CONV-3'},
-  {c:'ELT', s:'1', sg:'MAT112', g:'M1', n:'CALCULO I', d:'NO VERA ROBERTO CARLOS', dia:'Lun', h:'11:30-12:15', a:'CONV-3'},
-  {c:'ELT', s:'3, 4', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-10:30', a:'PA-240'},
-  {c:'ELT', s:'3, 4', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Lun', h:'10:30-12:15', a:'PA-240'},
-  {c:'ELT', s:'3, 4', sg:'ELT225', g:'M1', n:'ELECTRONICA ANALOGICA II', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Lun', h:'08:00-10:30', a:'LA-RED'},
-  {c:'ELT', s:'3, 4', sg:'ELT225', g:'M1', n:'ELECTRONICA ANALOGICA II', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Lun', h:'10:30-11:15', a:'LA-RED'},
-  {c:'ELT', s:'5, 6', sg:'TCM333', g:'N1', n:'TELECOMUNICACIONES II', d:'NO LOPEZ MENDEZ JAIME', dia:'Lun', h:'18:00-20:30', a:'LA-AUT'},
-  {c:'ELT', s:'5, 6', sg:'TCM333', g:'N1', n:'TELECOMUNICACIONES II', d:'NO LOPEZ MENDEZ JAIME', dia:'Lun', h:'20:45-21:30', a:'LA-AUT'},
-  {c:'ELT', s:'7, 8', sg:'TCM447', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
-  {c:'ELT', s:'7, 8', sg:'TCM447', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
-  {c:'ELT', s:'Elec.', sg:'ELT333', g:'N1', n:'MICROCONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Lun', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELT', s:'Elec.', sg:'ELT333', g:'N1', n:'MICROCONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Lun', h:'20:45-22:15', a:'LA-GEN'},
-  {c:'ELT', s:'Elec.', sg:'GIE222', g:'M1', n:'INGLES II', d:'NO ROJAS GONZALES JOSE CARL', dia:'Lun', h:'08:00-11:15', a:'OF-INE'},
-  {c:'ELT', s:'Elec.', sg:'GIE222', g:'M1', n:'INGLES II', d:'NO ROJAS GONZALES JOSE CARL', dia:'Lun', h:'11:30-12:15', a:'OF-INE'},
-  // Martes
-  {c:'ELT', s:'1, 2', sg:'GLC112', g:'M3', n:'PROYECTO DE VIDA', d:'IN MORALES DE ROCHA LISBETH', dia:'Mar', h:'08:00-12:15', a:'PA-237'},
-  {c:'ELT', s:'1, 2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Mar', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'ELT', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'08:00-11:15', a:'OF-ELT'},
-  {c:'ELT', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'11:30-12:15', a:'OF-ELT'},
-  {c:'ELT', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'08:00-10:30', a:'LA-RED'},
-  {c:'ELT', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'10:30-12:15', a:'LA-RED'},
-  {c:'ELT', s:'5, 6', sg:'GEC333', g:'M1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN ROJAS URQUIETA GERSON RE', dia:'Mar', h:'08:00-11:15', a:'PA-231'},
-  {c:'ELT', s:'1, 2', sg:'GLC112', g:'T1', n:'PROYECTO DE VIDA', d:'IN SANCHEZ CALLAU EDUARDO U', dia:'Mar', h:'13:45-18:00', a:'CONV-3'},
-  {c:'ELT', s:'1', sg:'GLC221', g:'T1', n:'RELACIONES HUMANAS', d:'IN ESCALERA ZAMBRANA DANY', dia:'Mar', h:'13:45-17:15', a:'PA-238'},
-  {c:'ELT', s:'5, 6', sg:'GEC333', g:'T2', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN MORALES DE ROCHA LISBETH', dia:'Mar', h:'13:45-17:15', a:'PA-236'},
-  {c:'ELT', s:'5, 6', sg:'GEC333', g:'N1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN JIMENEZ CARDONA ANGEL DA', dia:'Mar', h:'19:00-22:15', a:'PA-224'},
-  {c:'ELT', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', d:'NO LOPEZ MENDEZ JAIME', dia:'Mar', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELT', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', d:'NO LOPEZ MENDEZ JAIME', dia:'Mar', h:'20:45-21:30', a:'LA-GEN'},
-  {c:'ELT', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'18:00-20:30', a:'OF-ELT'},
-  {c:'ELT', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'20:45-22:15', a:'OF-ELT'},
-  {c:'ELT', s:'Elec.', sg:'ELT334', g:'N1', n:'SEGURIDAD INDUSTRIAL', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Mar', h:'18:00-22:15', a:'LA-FIS'},
-  // Miércoles
-  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-09:30', a:'LA-FIS'},
-  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'10:30-12:15', a:'LA-FIS'},
-  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Mie', h:'12:15-13:00', a:'LA-FIS'},
-  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M2', n:'TALLER ELECTRICO SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:00-08:45', a:'LA-GEN'},
-  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M2', n:'TALLER ELECTRICO SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:45-09:30', a:'LA-GEN'},
-  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M2', n:'TALLER ELECTRICO SIPES I', d:'NO ROJAS GONZALES JOSE CARL', dia:'Mie', h:'10:30-12:15', a:'LA-GEN'},
-  {c:'ELT', s:'3, 4', sg:'GIO232', g:'M4', n:'IDIOMA NATIVO 3', d:'NI VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'08:00-09:30', a:'PA-236'},
-  {c:'ELT', s:'3, 4', sg:'GIO232', g:'M4', n:'IDIOMA NATIVO 3', d:'NI VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'10:30-12:15', a:'PA-236'},
-  {c:'ELT', s:'3, 4', sg:'MAT226', g:'M1', n:'ECUACIONES DIFERENCIALES', d:'IN VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-12:15', a:'PA-240'},
-  {c:'ELT', s:'3, 4', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO 3', d:'NI ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'13:45-15:30', a:'PA-238'},
-  {c:'ELT', s:'3, 4', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO 3', d:'NI ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'16:30-18:00', a:'PA-238'},
-  {c:'ELT', s:'3, 4', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO 3', d:'NI MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'18:00-19:45', a:'PA-223'},
-  {c:'ELT', s:'3, 4', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO 3', d:'NI MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'20:45-22:15', a:'PA-223'},
-  {c:'ELT', s:'7, 8', sg:'TCM447', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Mie', h:'18:00-20:30', a:'LA-RED'},
-  {c:'ELT', s:'Elec.', sg:'ELT333', g:'N1', n:'MICROCONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Mie', h:'18:00-20:30', a:'LA-GEN'},
-  {c:'ELT', s:'Elec.', sg:'ELT333', g:'N1', n:'MICROCONTROLADORES', d:'IN ZARATE ARANCIBIA PABLO C', dia:'Mie', h:'20:45-22:15', a:'LA-GEN'},
-  // Jueves
-  {c:'ELT', s:'1, 2', sg:'GLC112', g:'M3', n:'PROYECTO DE VIDA', d:'IN MORALES DE ROCHA LISBETH', dia:'Jue', h:'08:00-12:15', a:'PA-237'},
-  {c:'ELT', s:'1, 2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Jue', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'ELT', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Jue', h:'08:00-11:15', a:'OF-ING'},
-  {c:'ELT', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Jue', h:'11:30-12:15', a:'OF-ING'},
-  {c:'ELT', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', d:'IR ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'08:00-12:15', a:'SDOCEN'},
-  {c:'ELT', s:'2, 3', sg:'MAT113', g:'M1', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'08:00-11:15', a:'OF-ELT'},
-  {c:'ELT', s:'2, 3', sg:'MAT113', g:'M1', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'11:30-12:15', a:'OF-ELT'},
-  {c:'ELT', s:'2, 3', sg:'INF112', g:'M2', n:'PROGRAMACION II', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Jue', h:'08:00-10:30', a:'LT-204'},
-  {c:'ELT', s:'2, 3', sg:'INF112', g:'M2', n:'PROGRAMACION II', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Jue', h:'10:30-12:15', a:'LT-204'},
-  {c:'ELT', s:'3, 4', sg:'ELT226', g:'M1', n:'SISTEMAS DIGITALES I', d:'NO TRIGO RODRIGUEZ RODRIGO', dia:'Jue', h:'08:00-11:15', a:'LA-AUT'},
-  {c:'ELT', s:'3, 4', sg:'ELT226', g:'M1', n:'SISTEMAS DIGITALES I', d:'NO TRIGO RODRIGUEZ RODRIGO', dia:'Jue', h:'11:30-12:15', a:'LA-AUT'},
-  {c:'ELT', s:'5, 6', sg:'GEC333', g:'M1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN ROJAS URQUIETA GERSON RE', dia:'Jue', h:'08:00-11:15', a:'PA-231'},
-  {c:'ELT', s:'1, 2', sg:'GLC112', g:'T1', n:'PROYECTO DE VIDA', d:'IN SANCHEZ CALLAU EDUARDO U', dia:'Jue', h:'13:45-18:00', a:'CONV-3'},
-  {c:'ELT', s:'1', sg:'GLC221', g:'T1', n:'RELACIONES HUMANAS', d:'IN ESCALERA ZAMBRANA DANY', dia:'Jue', h:'13:45-17:15', a:'PA-238'},
-  {c:'ELT', s:'5, 6', sg:'GEC333', g:'T2', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN MORALES DE ROCHA LISBETH', dia:'Jue', h:'13:45-17:15', a:'PA-236'},
-  {c:'ELT', s:'5, 6', sg:'GEC333', g:'N1', n:'ETICA CRIST. Y MIS. INTEGRAL', d:'IN JIMENEZ CARDONA ANGEL DA', dia:'Jue', h:'19:00-22:15', a:'PA-224'},
-  {c:'ELT', s:'5, 6', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', d:'NO ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'18:00-21:30', a:'PA-240'},
-  {c:'ELT', s:'5, 6', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', d:'NO ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'21:30-22:15', a:'PA-240'},
-  {c:'ELT', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', d:'NO OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'19:00-21:30', a:'LA-AUT'},
-  {c:'ELT', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', d:'NO OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'21:30-22:15', a:'LA-AUT'},
-  {c:'ELT', s:'Elec.', sg:'ELT334', g:'N1', n:'SEGURIDAD INDUSTRIAL', d:'IN SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'18:00-22:15', a:'LA-FIS'},
-  // Viernes
-  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Vie', h:'08:00-11:15', a:'SDOCEN'},
-  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', d:'NO VERA ROBERTO CARLOS', dia:'Vie', h:'11:30-12:15', a:'SDOCEN'},
-  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M1', n:'TALLER ELECTRICO SIPES I', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Vie', h:'08:00-08:45', a:'LA-GEN'},
-  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M1', n:'TALLER ELECTRICO SIPES I', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Vie', h:'08:45-12:15', a:'LA-GEN'},
-  {c:'ELT', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-10:30', a:'LA-FIS'},
-  {c:'ELT', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'10:30-12:15', a:'LA-FIS'},
-  {c:'ELT', s:'3, 4', sg:'IEE223', g:'M1', n:'TALLER ELECTRON. II- SIPES III', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-08:45', a:'LA-RED'},
-  {c:'ELT', s:'3, 4', sg:'IEE223', g:'M1', n:'TALLER ELECTRON. II- SIPES III', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:45-12:15', a:'LA-RED'},
-  {c:'ELT', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'18:00-21:30', a:'LT-203'},
-  {c:'ELT', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'21:30-22:15', a:'LT-203'},
-  {c:'ELT', s:'8', sg:'GIE442', g:'N1', n:'SEMINARIO DE GRADO', d:'NO ANDIA CORDERO JULIO', dia:'Vie', h:'18:00-21:30', a:'LA-TEL'},
-  {c:'ELT', s:'8', sg:'GIE442', g:'N1', n:'SEMINARIO DE GRADO', d:'NO ANDIA CORDERO JULIO', dia:'Vie', h:'21:30-22:15', a:'LA-TEL'},
-  // Sábado
-  {c:'ELT', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'08:00-10:30', a:'CC4'},
-  {c:'ELT', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', d:'NO ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'10:30-12:15', a:'CC4'},
-  {c:'ELT', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'08:00-11:15', a:'OF-INE'},
-  {c:'ELT', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', d:'NO SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'11:30-12:15', a:'OF-INE'},
-  {c:'ELT', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Sab', h:'08:00-10:30', a:'LT-204'},
-  {c:'ELT', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', d:'NO CUELLAR VILLARROEL CARLO', dia:'Sab', h:'10:30-12:15', a:'LT-204'},
-  {c:'ELT', s:'3, 4', sg:'FIS223', g:'M1', n:'FISICA III', d:'IN PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-12:15', a:'LA-FIS'},
-  {c:'ELT', s:'5, 6', sg:'IEE334', g:'M1', n:'TALLER TELECOMUNIC. SIPES IV', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-08:45', a:'LA-TEL'},
-  {c:'ELT', s:'5, 6', sg:'IEE334', g:'M1', n:'TALLER TELECOMUNIC. SIPES IV', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:45-12:15', a:'LA-TEL'},
-  {c:'ELT', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', d:'NO QUIROZ BRUNO ALI', dia:'Sab', h:'08:00-10:30', a:'LA-AUT'},
-  {c:'ELT', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', d:'NO QUIROZ BRUNO ALI', dia:'Sab', h:'10:30-12:15', a:'LA-AUT'},
-  {c:'ELT', s:'7, 8', sg:'IEE446', g:'N1', n:'TALLER AUTOMATIZACION SIPES VI', d:'NO QUIROZ BRUNO ALI', dia:'Sab', h:'13:00-13:45', a:'LA-AUT'},
-  {c:'ELT', s:'7, 8', sg:'IEE446', g:'N1', n:'TALLER AUTOMATIZACION SIPES VI', d:'NO QUIROZ BRUNO ALI', dia:'Sab', h:'13:45-17:15', a:'LA-AUT'},
-
-  // ============ RET — Ingeniería en Redes y Telecomunicaciones ============
-  // Lunes
-  {c:'RET', s:'6', sg:'TCM336', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
-  {c:'RET', s:'6', sg:'TCM336', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
-  {c:'RET', s:'6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'18:00-21:30', a:'LT-202'},
-  {c:'RET', s:'6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', d:'NO BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'21:30-22:15', a:'LT-202'},
-  {c:'RET', s:'8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
-  {c:'RET', s:'8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
-  {c:'RET', s:'6', sg:'TCM336', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Mie', h:'18:00-20:30', a:'LA-RED'},
-  // Martes
-  {c:'RET', s:'2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Mar', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'RET', s:'4', sg:'RSO221', g:'M1', n:'REDES I', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'08:00-10:30', a:'LA-RED'},
-  {c:'RET', s:'4', sg:'RSO221', g:'M1', n:'REDES I', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'10:30-12:15', a:'LA-RED'},
-  {c:'RET', s:'3', sg:'GLC221', g:'T1', n:'RELACIONES HUMANAS', d:'IN ESCALERA ZAMBRANA DANY', dia:'Mar', h:'13:45-17:15', a:'PA-238'},
-  {c:'RET', s:'5', sg:'GFE322', g:'T1', n:'CIENCIA Y FE', d:'IN PARRAGA TORREZ MARIA CON', dia:'Mar', h:'13:45-17:15', a:'PA-223'},
-  {c:'RET', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'18:00-20:30', a:'OF-ELT'},
-  {c:'RET', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', d:'NO ANDIA CORDERO JULIO', dia:'Mar', h:'20:45-22:15', a:'OF-ELT'},
-  {c:'RET', s:'8', sg:'IER446', g:'N1', n:'TALLER DE SEGURIDAD SIPES VI', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'18:00-18:45', a:'OF-INE'},
-  {c:'RET', s:'8', sg:'IER446', g:'N1', n:'TALLER DE SEGURIDAD SIPES VI', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'19:00-21:30', a:'OF-INE'},
-  // Miércoles
-  {c:'RET', s:'6', sg:'TCM336', g:'N1', n:'TELEFONIA II', d:'IN BANEGAS SUAREZ GLOVER AR', dia:'Mie', h:'18:00-20:30', a:'LA-RED'},
-  // Jueves
-  {c:'RET', s:'2', sg:'GLC112', g:'MA', n:'PROYECTO DE VIDA', d:'IN SALINAS CASTRO RAMIRO GO', dia:'Jue', h:'08:00-12:15', a:'AU-CS2'},
-  {c:'RET', s:'3', sg:'GLC221', g:'T1', n:'RELACIONES HUMANAS', d:'IN ESCALERA ZAMBRANA DANY', dia:'Jue', h:'13:45-17:15', a:'PA-238'},
-  {c:'RET', s:'5', sg:'GFE322', g:'T1', n:'CIENCIA Y FE', d:'IN PARRAGA TORREZ MARIA CON', dia:'Jue', h:'13:45-17:15', a:'PA-223'},
-  {c:'RET', s:'6', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', d:'NO ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'18:00-21:30', a:'PA-240'},
-  {c:'RET', s:'6', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', d:'NO ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'21:30-22:15', a:'PA-240'},
-  {c:'RET', s:'8', sg:'RSO447', g:'N1', n:'REDES V', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Jue', h:'18:00-20:30', a:'LT-202'},
-  {c:'RET', s:'8', sg:'RSO447', g:'N1', n:'REDES V', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Jue', h:'20:45-21:30', a:'LT-202'},
-  {c:'RET', s:'8', sg:'GIE442', g:'N4', n:'SEMINARIO DE GRADO', d:'NO ANDIA CORDERO JULIO', dia:'Jue', h:'18:00-21:30', a:'PA-223'},
-  {c:'RET', s:'8', sg:'GIE442', g:'N4', n:'SEMINARIO DE GRADO', d:'NO ANDIA CORDERO JULIO', dia:'Jue', h:'21:30-22:15', a:'PA-223'},
-  // Viernes
-  {c:'RET', s:'6', sg:'RSO333', g:'N1', n:'REDES III', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'18:00-21:30', a:'LT-203'},
-  {c:'RET', s:'6', sg:'RSO333', g:'N1', n:'REDES III', d:'NO BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'21:30-22:15', a:'LT-203'},
-  {c:'RET', s:'8', sg:'RSO449', g:'N1', n:'SEGURIDAD INFORMATICA', d:'IN SAAVEDRA NOGALES ROBERTO', dia:'Vie', h:'18:00-20:30', a:'OF-ELT'},
-  {c:'RET', s:'8', sg:'RSO449', g:'N1', n:'SEGURIDAD INFORMATICA', d:'IN SAAVEDRA NOGALES ROBERTO', dia:'Vie', h:'20:45-22:15', a:'OF-ELT'},
-  // Sábado
-  {c:'RET', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Sab', h:'08:00-11:15', a:'OF-ING'},  // NOTA: El PDF dice Jue, lo mantengo como está
-  {c:'RET', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', d:'NO VERA ROBERTO CARLOS', dia:'Sab', h:'11:30-12:15', a:'OF-ING'},
-  {c:'RET', s:'6', sg:'IER334', g:'M1', n:'TALLER DE TELECOMUNI. SIPES IV', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-08:45', a:'LA-TEL'},
-  {c:'RET', s:'6', sg:'IER334', g:'M1', n:'TALLER DE TELECOMUNI. SIPES IV', d:'NO PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:45-12:15', a:'LA-TEL'},
-  // Corrección: MAT111 RET se dicta Jue según PDF original
+  {c:'ELM', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', to:'IR', d:'ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'08:00-12:15', a:'SDOCEN'},
+  {c:'ELM', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', to:'IR', d:'ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'13:45-14:30', a:'SDOCEN'},
+  {c:'ELM', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', to:'IR', d:'ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'14:45-18:00', a:'SDOCEN'},
+  {c:'ELM', s:'1, 2', sg:'GLC112', g:'SA', n:'PROYECTO DE VIDA', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'08:00-09:30', a:'PB-107'},
+  {c:'ELM', s:'1, 2', sg:'GLC112', g:'SA', n:'PROYECTO DE VIDA', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'10:30-12:15', a:'PB-107'},
+  {c:'ELM', s:'1, 2', sg:'GLC112', g:'SC', n:'PROYECTO DE VIDA', to:'NO', d:'ARIAS DE SALINAS DEIDAMI', dia:'Mie', h:'13:45-15:30', a:'PB-107'},
+  {c:'ELM', s:'1, 2', sg:'GLC112', g:'SC', n:'PROYECTO DE VIDA', to:'NO', d:'ARIAS DE SALINAS DEIDAMI', dia:'Mie', h:'16:30-18:00', a:'PB-107'},
+  {c:'ELM', s:'1', sg:'ELT111', g:'M1', n:'MEDIDAS ELECT. Y ELECTRONICAS', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Mar', h:'08:00-11:15', a:'LA-GEN'},
+  {c:'ELM', s:'1', sg:'ELT111', g:'M1', n:'MEDIDAS ELECT. Y ELECTRONICAS', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Mar', h:'11:30-12:15', a:'LA-GEN'},
+  {c:'ELM', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'08:00-10:30', a:'CC1'},
+  {c:'ELM', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'10:30-12:15', a:'CC1'},
+  {c:'ELM', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Jue', h:'08:00-11:15', a:'PA-238'},
+  {c:'ELM', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Jue', h:'11:30-12:15', a:'PA-238'},
+  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-09:30', a:'CONV-7'},
+  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'10:30-12:15', a:'CONV-7'},
+  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'12:15-13:00', a:'CONV-7'},
+  {c:'ELM', s:'1, 2', sg:'MAT112', g:'M1', n:'CALCULO I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-11:15', a:'CONV-3'},
+  {c:'ELM', s:'1, 2', sg:'MAT112', g:'M1', n:'CALCULO I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Lun', h:'11:30-12:15', a:'CONV-3'},
+  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Vie', h:'08:00-11:15', a:'PA-240'},
+  {c:'ELM', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Vie', h:'11:30-12:15', a:'PA-240'},
+  {c:'ELM', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'08:00-11:15', a:'CONV-7'},
+  {c:'ELM', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'11:30-12:15', a:'CONV-7'},
+  {c:'ELM', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Sab', h:'08:00-10:30', a:'LT-204'},
+  {c:'ELM', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Sab', h:'10:30-12:15', a:'LT-204'},
+  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M1', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'08:00-11:15', a:'PA-240'},
+  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M1', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'11:30-12:15', a:'PA-240'},
+  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'08:00-11:15', a:'CONV-7'},
+  {c:'ELM', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'11:30-12:15', a:'CONV-7'},
+  {c:'ELM', s:'3, 4', sg:'ELM222', g:'M1', n:'CIENCIA DE LOS MATERIALES', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Mar', h:'08:00-11:15', a:'CONV-6'},
+  {c:'ELM', s:'3, 4', sg:'ELM222', g:'M1', n:'CIENCIA DE LOS MATERIALES', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Mar', h:'11:30-12:15', a:'CONV-6'},
+  {c:'ELM', s:'3, 4', sg:'ELM224', g:'M1', n:'MECANICA RACIONAL', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'08:00-10:30', a:'PA-240'},
+  {c:'ELM', s:'3, 4', sg:'ELM224', g:'M1', n:'MECANICA RACIONAL', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'10:30-11:15', a:'PA-240'},
+  {c:'ELM', s:'3, 4', sg:'ELT227', g:'M1', n:'PROYECTOS ELECTRICOS', to:'NO', d:'FRANCO MALGOR JORGE YIMM', dia:'Mie', h:'08:00-09:30', a:'LT-202'},
+  {c:'ELM', s:'3, 4', sg:'ELT227', g:'M1', n:'PROYECTOS ELECTRICOS', to:'NO', d:'FRANCO MALGOR JORGE YIMM', dia:'Mie', h:'10:30-11:15', a:'LT-202'},
+  {c:'ELM', s:'3, 4', sg:'ELT227', g:'M1', n:'PROYECTOS ELECTRICOS', to:'NO', d:'FRANCO MALGOR JORGE YIMM', dia:'Mie', h:'11:30-13:00', a:'LT-202'},
+  {c:'ELM', s:'3, 4', sg:'IEM223', g:'M1', n:'TALLER ELECTRICO II-SIPES III', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-08:45', a:'LA-RED'},
+  {c:'ELM', s:'3, 4', sg:'IEM223', g:'M1', n:'TALLER ELECTRICO II-SIPES III', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:45-12:15', a:'LA-RED'},
+  {c:'ELM', s:'4, 7', sg:'ELM223', g:'M1', n:'DIBUJO TECNICO COMPUTARIZADO', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'08:00-10:30', a:'LT-201'},
+  {c:'ELM', s:'4, 7', sg:'ELM223', g:'M1', n:'DIBUJO TECNICO COMPUTARIZADO', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'10:30-12:15', a:'LT-201'},
+  {c:'ELM', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', to:'NO', d:'LOPEZ MENDEZ JAIME', dia:'Mar', h:'18:00-20:30', a:'LA-GEN'},
+  {c:'ELM', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', to:'NO', d:'LOPEZ MENDEZ JAIME', dia:'Mar', h:'20:45-21:30', a:'LA-GEN'},
+  {c:'ELM', s:'5, 6', sg:'ELM332', g:'N1', n:'MAQUINAS TERMICAS', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'18:00-20:30', a:'CONV-3'},
+  {c:'ELM', s:'5, 6', sg:'ELM332', g:'N1', n:'MAQUINAS TERMICAS', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Jue', h:'20:45-21:30', a:'CONV-3'},
+  {c:'ELM', s:'5, 6', sg:'ELM334', g:'N1', n:'ELEMENTOS DE MAQUINAS', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Sab', h:'08:00-10:30', a:'PA-235'},
+  {c:'ELM', s:'5, 6', sg:'ELM334', g:'N1', n:'ELEMENTOS DE MAQUINAS', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Sab', h:'10:30-12:15', a:'PA-235'},
+  {c:'ELM', s:'5, 6', sg:'ELM335', g:'N1', n:'MAQUINAS ELECTRICAS', to:'NO', d:'ZUNA SANCHEZ IRWING FRAN', dia:'Vie', h:'18:00-20:30', a:'LA-GEN'},
+  {c:'ELM', s:'5, 6', sg:'ELM335', g:'N1', n:'MAQUINAS ELECTRICAS', to:'NO', d:'ZUNA SANCHEZ IRWING FRAN', dia:'Vie', h:'20:45-21:30', a:'LA-GEN'},
+  {c:'ELM', s:'5, 6', sg:'IEM334', g:'N1', n:'TALLER MECANICO I SIPES IV', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'18:00-18:45', a:'LT-201'},
+  {c:'ELM', s:'5, 6', sg:'IEM334', g:'N1', n:'TALLER MECANICO I SIPES IV', to:'NO', d:'SALAS PEÑA MAURICIO ALEJ', dia:'Lun', h:'19:00-22:15', a:'LT-201'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'1M', n:'IDIOMA NATIVO', to:'NF', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'08:00-09:30', a:'PA-238'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'1M', n:'IDIOMA NATIVO', to:'NF', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'10:30-12:15', a:'PA-238'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'3M', n:'IDIOMA NATIVO', to:'NF', d:'VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'08:00-09:30', a:'PA-224'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'3M', n:'IDIOMA NATIVO', to:'NF', d:'VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'10:30-12:15', a:'PA-224'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', to:'NI', d:'MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'18:00-19:45', a:'PA-223'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', to:'NI', d:'MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'20:45-22:15', a:'PA-223'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', to:'NI', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'13:45-15:30', a:'PA-238'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', to:'NI', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'16:30-18:00', a:'PA-238'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'13:45-15:30', a:'PA-231'},
+  {c:'ELM', s:'6, 7', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'16:30-18:00', a:'PA-231'},
+  {c:'ELM', s:'7', sg:'GIE431', g:'N2', n:'METODOS DE INVESTIGACION', to:'NO', d:'QUIROGA BONILLA GONZALO', dia:'Mar', h:'18:00-20:30', a:'OF-ELT'},
+  {c:'ELM', s:'7', sg:'GIE431', g:'N2', n:'METODOS DE INVESTIGACION', to:'NO', d:'QUIROGA BONILLA GONZALO', dia:'Mar', h:'20:45-22:15', a:'OF-ELT'},
+  {c:'ELM', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', to:'NO', d:'OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'19:00-21:30', a:'CONV-1'},
+  {c:'ELM', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', to:'NO', d:'OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'21:30-22:15', a:'CONV-1'},
+  {c:'ELM', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', to:'NO', d:'QUIROZ BRUNO ALI', dia:'Sab', h:'08:00-10:30', a:'LA-AUT'},
+  {c:'ELM', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', to:'NO', d:'QUIROZ BRUNO ALI', dia:'Sab', h:'10:30-12:15', a:'LA-AUT'},
+  {c:'ELM', s:'8', sg:'GIE442', g:'N2', n:'SEMINARIO DE GRADO', to:'NO', d:'QUIROGA BONILLA GONZALO', dia:'Mie', h:'17:15-19:45', a:'PA-240'},
+  {c:'ELM', s:'8', sg:'GIE442', g:'N2', n:'SEMINARIO DE GRADO', to:'NO', d:'QUIROGA BONILLA GONZALO', dia:'Mie', h:'20:45-21:30', a:'PA-240'},
+  {c:'ELM', s:'8', sg:'GIE442', g:'N2', n:'SEMINARIO DE GRADO', to:'NO', d:'QUIROGA BONILLA GONZALO', dia:'Mie', h:'21:30-22:15', a:'PA-240'},
+  {c:'INE', s:'1, 2', sg:'GLC112', g:'SA', n:'PROYECTO DE VIDA', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'08:00-09:30', a:'PB-107'},
+  {c:'INE', s:'1, 2', sg:'GLC112', g:'SA', n:'PROYECTO DE VIDA', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'10:30-12:15', a:'PB-107'},
+  {c:'INE', s:'1, 2', sg:'GLC112', g:'SC', n:'PROYECTO DE VIDA', to:'NO', d:'ARIAS DE SALINAS DEIDAMI', dia:'Mie', h:'13:45-15:30', a:'PB-107'},
+  {c:'INE', s:'1, 2', sg:'GLC112', g:'SC', n:'PROYECTO DE VIDA', to:'NO', d:'ARIAS DE SALINAS DEIDAMI', dia:'Mie', h:'16:30-18:00', a:'PB-107'},
+  {c:'INE', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'08:00-10:30', a:'CC1'},
+  {c:'INE', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'10:30-12:15', a:'CC1'},
+  {c:'INE', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Jue', h:'08:00-11:15', a:'PA-238'},
+  {c:'INE', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Jue', h:'11:30-12:15', a:'PA-238'},
+  {c:'INE', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-09:30', a:'CONV-7'},
+  {c:'INE', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'10:30-12:15', a:'CONV-7'},
+  {c:'INE', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'12:15-13:00', a:'CONV-7'},
+  {c:'INE', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Vie', h:'08:00-11:15', a:'PA-240'},
+  {c:'INE', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Vie', h:'11:30-12:15', a:'PA-240'},
+  {c:'INE', s:'1, 2', sg:'MAT112', g:'M2', n:'CALCULO I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mar', h:'08:00-10:30', a:'PA-240'},
+  {c:'INE', s:'1, 2', sg:'MAT112', g:'M2', n:'CALCULO I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mar', h:'10:30-12:15', a:'PA-240'},
+  {c:'INE', s:'2', sg:'INF112', g:'M1', n:'PROGRAMACION II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Sab', h:'08:00-10:30', a:'LT-204'},
+  {c:'INE', s:'2', sg:'INF112', g:'M1', n:'PROGRAMACION II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Sab', h:'10:30-12:15', a:'LT-204'},
+  {c:'INE', s:'2, 3', sg:'INF113', g:'M1', n:'ESTRUCTURA DE DATOS I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Lun', h:'08:00-10:30', a:'CC1'},
+  {c:'INE', s:'2, 3', sg:'INF113', g:'M1', n:'ESTRUCTURA DE DATOS I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Lun', h:'10:30-12:15', a:'CC1'},
+  {c:'INE', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'08:00-11:15', a:'CONV-7'},
+  {c:'INE', s:'2, 3', sg:'MAT113', g:'M2', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'11:30-12:15', a:'CONV-7'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'1M', n:'IDIOMA NATIVO', to:'NF', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'08:00-09:30', a:'PA-238'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'1M', n:'IDIOMA NATIVO', to:'NF', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'10:30-12:15', a:'PA-238'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'3M', n:'IDIOMA NATIVO', to:'NF', d:'VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'08:00-09:30', a:'PA-224'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'3M', n:'IDIOMA NATIVO', to:'NF', d:'VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'10:30-12:15', a:'PA-224'},
+  {c:'INE', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'08:00-10:30', a:'LA-RED'},
+  {c:'INE', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'10:30-12:15', a:'LA-RED'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', to:'NI', d:'MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'18:00-19:45', a:'PA-223'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', to:'NI', d:'MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'20:45-22:15', a:'PA-223'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', to:'NI', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'13:45-15:30', a:'PA-238'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', to:'NI', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'16:30-18:00', a:'PA-238'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'13:45-15:30', a:'PA-231'},
+  {c:'INE', s:'3, 4', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'16:30-18:00', a:'PA-231'},
+  {c:'INE', s:'4', sg:'IEI223', g:'N1', n:'TALLER PROG. AVANZ. SIPES III', to:'NO', d:'CARDOZO ALACA ALEXANDER', dia:'Jue', h:'08:00-11:15', a:'LT-202'},
+  {c:'INE', s:'4', sg:'IEI223', g:'N1', n:'TALLER PROG. AVANZ. SIPES III', to:'NO', d:'CARDOZO ALACA ALEXANDER', dia:'Jue', h:'11:30-12:15', a:'LT-202'},
+  {c:'INE', s:'4, 5', sg:'GIE222', g:'M1', n:'INGLES II', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Lun', h:'08:00-11:15', a:'CONV-6'},
+  {c:'INE', s:'4, 5', sg:'GIE222', g:'M1', n:'INGLES II', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Lun', h:'11:30-12:15', a:'CONV-6'},
+  {c:'INE', s:'4, 5', sg:'SIS221', g:'N1', n:'BASES DE DATOS I', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Sab', h:'08:00-10:30', a:'LT-202'},
+  {c:'INE', s:'4, 5', sg:'SIS221', g:'N1', n:'BASES DE DATOS I', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Sab', h:'10:30-12:15', a:'LT-202'},
+  {c:'INE', s:'5, 6', sg:'GEC333', g:'SA', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'PARRAGA TORREZ MARIA CON', dia:'Mie', h:'08:00-09:30', a:'CONV-3'},
+  {c:'INE', s:'5, 6', sg:'GEC333', g:'SA', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'PARRAGA TORREZ MARIA CON', dia:'Mie', h:'10:30-12:15', a:'CONV-3'},
+  {c:'INE', s:'5, 6', sg:'GEC333', g:'SB', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'AYHUANA BARROS LIMBER', dia:'Mie', h:'13:45-15:30', a:'PA-224'},
+  {c:'INE', s:'5, 6', sg:'GEC333', g:'SB', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'AYHUANA BARROS LIMBER', dia:'Mie', h:'16:30-18:00', a:'PA-224'},
+  {c:'INE', s:'5, 6', sg:'GEC333', g:'SC', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'ROJAS URQUIETA GERSON RE', dia:'Mie', h:'18:00-19:45', a:'PB-107'},
+  {c:'INE', s:'5, 6', sg:'GEC333', g:'SC', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'ROJAS URQUIETA GERSON RE', dia:'Mie', h:'20:45-22:15', a:'PB-107'},
+  {c:'INE', s:'5, 6', sg:'IEI334', g:'N1', n:'TALLER DESA. DE SIST. SIPES IV', to:'NO', d:'CARDOZO ALACA ALEXANDER', dia:'Mar', h:'18:00-18:45', a:'LT-202'},
+  {c:'INE', s:'5, 6', sg:'IEI334', g:'N1', n:'TALLER DESA. DE SIST. SIPES IV', to:'NO', d:'CARDOZO ALACA ALEXANDER', dia:'Mar', h:'19:00-21:30', a:'LT-202'},
+  {c:'INE', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'18:00-21:30', a:'LT-203'},
+  {c:'INE', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'21:30-22:15', a:'LT-203'},
+  {c:'INE', s:'5, 6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'18:00-21:30', a:'CONV-1'},
+  {c:'INE', s:'5, 6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'21:30-22:15', a:'CONV-1'},
+  {c:'INE', s:'5, 6', sg:'SIS334', g:'N1', n:'SISTEMAS DE INFORMACION II', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Jue', h:'18:00-21:30', a:'PA-231'},
+  {c:'INE', s:'5, 6', sg:'SIS334', g:'N1', n:'SISTEMAS DE INFORMACION II', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Jue', h:'21:30-22:15', a:'PA-231'},
+  {c:'INE', s:'6, 7', sg:'MAT337', g:'N1', n:'INVESTIGACION DE OPERACIONES I', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Sab', h:'08:00-10:30', a:'LA-RED'},
+  {c:'INE', s:'6, 7', sg:'MAT337', g:'N1', n:'INVESTIGACION DE OPERACIONES I', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Sab', h:'10:30-12:15', a:'LA-RED'},
+  {c:'INE', s:'7', sg:'GHE111', g:'SB', n:'ESTR. DE APRENDIZ. Y REDACC.', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'08:00-09:30', a:'PA-232'},
+  {c:'INE', s:'7', sg:'GHE111', g:'SB', n:'ESTR. DE APRENDIZ. Y REDACC.', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'10:30-12:15', a:'PA-232'},
+  {c:'INE', s:'7', sg:'GIE431', g:'N3', n:'METODOS DE INVESTIGACION', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Lun', h:'18:00-20:30', a:'PA-236'},
+  {c:'INE', s:'7', sg:'GIE431', g:'N3', n:'METODOS DE INVESTIGACION', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Lun', h:'20:45-22:15', a:'PA-236'},
+  {c:'INE', s:'7, 8', sg:'IEI446', g:'N1', n:'TALL. DESA. SIST. WEB SIPES VI', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Jue', h:'18:00-18:45', a:'LT-201'},
+  {c:'INE', s:'7, 8', sg:'IEI446', g:'N1', n:'TALL. DESA. SIST. WEB SIPES VI', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Jue', h:'19:00-22:15', a:'LT-201'},
+  {c:'INE', s:'7, 8', sg:'TIN443', g:'N1', n:'GESTION DE CALIDAD DEL SOFTW.', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Mar', h:'18:00-21:30', a:'CONV-2'},
+  {c:'INE', s:'7, 8', sg:'TIN443', g:'N1', n:'GESTION DE CALIDAD DEL SOFTW.', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Mar', h:'21:30-22:15', a:'CONV-2'},
+  {c:'INE', s:'7, 8', sg:'TIN444', g:'N1', n:'TECNOLOGIA WEB II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Vie', h:'18:00-20:30', a:'LT-202'},
+  {c:'INE', s:'7, 8', sg:'TIN444', g:'N1', n:'TECNOLOGIA WEB II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Vie', h:'20:45-22:15', a:'LT-202'},
+  {c:'INE', s:'8', sg:'GIE442', g:'N3', n:'SEMINARIO DE GRADO', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Mie', h:'17:15-19:45', a:'LA-RED'},
+  {c:'INE', s:'8', sg:'GIE442', g:'N3', n:'SEMINARIO DE GRADO', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Mie', h:'20:45-21:30', a:'LA-RED'},
+  {c:'INE', s:'8', sg:'GIE442', g:'N3', n:'SEMINARIO DE GRADO', to:'NO', d:'SAAVEDRA NOGALES ROBERTO', dia:'Mie', h:'21:30-22:15', a:'LA-RED'},
+  {c:'INE', s:'8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
+  {c:'INE', s:'8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
+  {c:'ELT', s:'1, 2', sg:'GLC112', g:'SA', n:'PROYECTO DE VIDA', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'08:00-09:30', a:'PB-107'},
+  {c:'ELT', s:'1, 2', sg:'GLC112', g:'SA', n:'PROYECTO DE VIDA', to:'NO', d:'MORALES DE ROCHA LISBETH', dia:'Mie', h:'10:30-12:15', a:'PB-107'},
+  {c:'ELT', s:'1, 2', sg:'GLC112', g:'SC', n:'PROYECTO DE VIDA', to:'NO', d:'ARIAS DE SALINAS DEIDAMI', dia:'Mie', h:'13:45-15:30', a:'PB-107'},
+  {c:'ELT', s:'1, 2', sg:'GLC112', g:'SC', n:'PROYECTO DE VIDA', to:'NO', d:'ARIAS DE SALINAS DEIDAMI', dia:'Mie', h:'16:30-18:00', a:'PB-107'},
+  {c:'ELT', s:'1', sg:'GLC221', g:'SA', n:'RELACIONES HUMANAS', to:'NO', d:'ESCALERA ZAMBRANA DANY', dia:'Mie', h:'13:45-15:30', a:'PA-231'},
+  {c:'ELT', s:'1', sg:'GLC221', g:'SA', n:'RELACIONES HUMANAS', to:'NO', d:'ESCALERA ZAMBRANA DANY', dia:'Mie', h:'16:30-18:00', a:'PA-231'},
+  {c:'ELT', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', to:'IR', d:'ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'08:00-12:15', a:'SDOCEN'},
+  {c:'ELT', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', to:'IR', d:'ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'13:45-14:30', a:'SDOCEN'},
+  {c:'ELT', s:'1', sg:'ELT112', g:'M1', n:'ANALISIS DE CIRCUITOS I', to:'IR', d:'ARAUJO CESPEDES FABIOLA', dia:'Jue', h:'14:45-18:00', a:'SDOCEN'},
+  {c:'ELT', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'08:00-10:30', a:'CC1'},
+  {c:'ELT', s:'1', sg:'INF111', g:'M1', n:'PROGRAMACION I', to:'NO', d:'ALBORNOS ARAMAYO SERGIO', dia:'Sab', h:'10:30-12:15', a:'CC1'},
+  {c:'ELT', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Jue', h:'08:00-11:15', a:'PA-238'},
+  {c:'ELT', s:'1', sg:'MAT111', g:'M1', n:'ALGEBRA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Jue', h:'11:30-12:15', a:'PA-238'},
+  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'08:00-09:30', a:'CONV-7'},
+  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'10:30-12:15', a:'CONV-7'},
+  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M1', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Mie', h:'12:15-13:00', a:'CONV-7'},
+  {c:'ELT', s:'1, 2', sg:'MAT112', g:'M1', n:'CALCULO I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Lun', h:'08:00-11:15', a:'CONV-3'},
+  {c:'ELT', s:'1, 2', sg:'MAT112', g:'M1', n:'CALCULO I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Lun', h:'11:30-12:15', a:'CONV-3'},
+  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Vie', h:'08:00-11:15', a:'PA-240'},
+  {c:'ELT', s:'1, 2', sg:'FIS111', g:'M2', n:'FISICA I', to:'NO', d:'VERA ROBERTO CARLOS', dia:'Vie', h:'11:30-12:15', a:'PA-240'},
+  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M2', n:'TALLER ELECTRICO SIPES I', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:00-08:45', a:'LA-GEN'},
+  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M2', n:'TALLER ELECTRICO SIPES I', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Mie', h:'08:45-09:30', a:'LA-GEN'},
+  {c:'ELT', s:'1, 2', sg:'IEE111', g:'M2', n:'TALLER ELECTRICO SIPES I', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Mie', h:'10:30-12:15', a:'LA-GEN'},
+  {c:'ELT', s:'2, 5', sg:'MAT113', g:'M1', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'08:00-11:15', a:'PA-240'},
+  {c:'ELT', s:'2, 5', sg:'MAT113', g:'M1', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Jue', h:'11:30-12:15', a:'PA-240'},
+  {c:'ELT', s:'2, 5', sg:'MAT113', g:'M2', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'08:00-11:15', a:'CONV-7'},
+  {c:'ELT', s:'2, 5', sg:'MAT113', g:'M2', n:'ALGEBRA II', to:'NO', d:'SANCHEZ PARDO DOUGLAS', dia:'Sab', h:'11:30-12:15', a:'CONV-7'},
+  {c:'ELT', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'08:00-11:15', a:'CONV-7'},
+  {c:'ELT', s:'2', sg:'ELT113', g:'M1', n:'ANALISIS DE CIRCUITOS II', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'11:30-12:15', a:'CONV-7'},
+  {c:'ELT', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Sab', h:'08:00-10:30', a:'LT-204'},
+  {c:'ELT', s:'2, 3', sg:'INF112', g:'M1', n:'PROGRAMACION II', to:'NO', d:'CUELLAR VILLARROEL CARLO', dia:'Sab', h:'10:30-12:15', a:'LT-204'},
+  {c:'ELT', s:'3, 4', sg:'ELT225', g:'M1', n:'ELECTRONICA ANALOGICA II', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Lun', h:'08:00-10:30', a:'LA-RED'},
+  {c:'ELT', s:'3, 4', sg:'ELT225', g:'M1', n:'ELECTRONICA ANALOGICA II', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Lun', h:'10:30-11:15', a:'LA-RED'},
+  {c:'ELT', s:'3, 4', sg:'ELT226', g:'M1', n:'SISTEMAS DIGITALES I', to:'NO', d:'TRIGO RODRIGUEZ RODRIGO', dia:'Jue', h:'08:00-11:15', a:'LA-AUT'},
+  {c:'ELT', s:'3, 4', sg:'ELT226', g:'M1', n:'SISTEMAS DIGITALES I', to:'NO', d:'TRIGO RODRIGUEZ RODRIGO', dia:'Jue', h:'11:30-12:15', a:'LA-AUT'},
+  {c:'ELT', s:'3, 4', sg:'IEE223', g:'M1', n:'TALLER ELECTRON. II- SIPES III', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:00-08:45', a:'LA-RED'},
+  {c:'ELT', s:'3, 4', sg:'IEE223', g:'M1', n:'TALLER ELECTRON. II- SIPES III', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Vie', h:'08:45-12:15', a:'LA-RED'},
+  {c:'ELT', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'08:00-10:30', a:'LA-RED'},
+  {c:'ELT', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'10:30-12:15', a:'LA-RED'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'1M', n:'IDIOMA NATIVO', to:'NF', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'08:00-09:30', a:'PA-238'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'1M', n:'IDIOMA NATIVO', to:'NF', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'10:30-12:15', a:'PA-238'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'3M', n:'IDIOMA NATIVO', to:'NF', d:'VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'08:00-09:30', a:'PA-224'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'3M', n:'IDIOMA NATIVO', to:'NF', d:'VELASCO RIBERA ROSA ANGE', dia:'Mie', h:'10:30-12:15', a:'PA-224'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', to:'NI', d:'MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'18:00-19:45', a:'PA-223'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'N1', n:'IDIOMA NATIVO', to:'NI', d:'MENDEZ IBAÑEZ SERGIO', dia:'Mie', h:'20:45-22:15', a:'PA-223'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', to:'NI', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'13:45-15:30', a:'PA-238'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'T1', n:'IDIOMA NATIVO', to:'NI', d:'ABRAHAM GUZMAN MIREYSA E', dia:'Mie', h:'16:30-18:00', a:'PA-238'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'13:45-15:30', a:'PA-231'},
+  {c:'ELT', s:'4, 7', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'16:30-18:00', a:'PA-231'},
+  {c:'ELT', s:'5, 6', sg:'GEC333', g:'SA', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'PARRAGA TORREZ MARIA CON', dia:'Mie', h:'08:00-09:30', a:'CONV-3'},
+  {c:'ELT', s:'5, 6', sg:'GEC333', g:'SA', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'PARRAGA TORREZ MARIA CON', dia:'Mie', h:'10:30-12:15', a:'CONV-3'},
+  {c:'ELT', s:'5, 6', sg:'GEC333', g:'SB', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'AYHUANA BARROS LIMBER', dia:'Mie', h:'13:45-15:30', a:'PA-224'},
+  {c:'ELT', s:'5, 6', sg:'GEC333', g:'SB', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'AYHUANA BARROS LIMBER', dia:'Mie', h:'16:30-18:00', a:'PA-224'},
+  {c:'ELT', s:'5, 6', sg:'GEC333', g:'SC', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'ROJAS URQUIETA GERSON RE', dia:'Mie', h:'18:00-19:45', a:'PB-107'},
+  {c:'ELT', s:'5, 6', sg:'GEC333', g:'SC', n:'ETICA CRIST. Y MIS. INTEGRAL', to:'NO', d:'ROJAS URQUIETA GERSON RE', dia:'Mie', h:'20:45-22:15', a:'PB-107'},
+  {c:'ELT', s:'5, 6', sg:'IEE334', g:'M1', n:'TALLER TELECOMUNIC. SIPES IV', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-08:45', a:'LA-TEL'},
+  {c:'ELT', s:'5, 6', sg:'IEE334', g:'M1', n:'TALLER TELECOMUNIC. SIPES IV', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:45-12:15', a:'LA-TEL'},
+  {c:'ELT', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', to:'NO', d:'LOPEZ MENDEZ JAIME', dia:'Mar', h:'18:00-20:30', a:'LA-GEN'},
+  {c:'ELT', s:'5, 6', sg:'ATI332', g:'N1', n:'CONTROL Y SERVOMECANISMOS II', to:'NO', d:'LOPEZ MENDEZ JAIME', dia:'Mar', h:'20:45-21:30', a:'LA-GEN'},
+  {c:'ELT', s:'5, 6', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', to:'NO', d:'ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'18:00-21:30', a:'PA-240'},
+  {c:'ELT', s:'5, 6', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', to:'NO', d:'ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'21:30-22:15', a:'PA-240'},
+  {c:'ELT', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'18:00-21:30', a:'LT-203'},
+  {c:'ELT', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'21:30-22:15', a:'LT-203'},
+  {c:'ELT', s:'5, 6', sg:'TCM333', g:'N1', n:'TELECOMUNICACIONES II', to:'NO', d:'LOPEZ MENDEZ JAIME', dia:'Lun', h:'18:00-20:30', a:'LA-AUT'},
+  {c:'ELT', s:'5, 6', sg:'TCM333', g:'N1', n:'TELECOMUNICACIONES II', to:'NO', d:'LOPEZ MENDEZ JAIME', dia:'Lun', h:'20:45-21:30', a:'LA-AUT'},
+  {c:'ELT', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'18:00-20:30', a:'OF-ELT'},
+  {c:'ELT', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'20:45-22:15', a:'OF-ELT'},
+  {c:'ELT', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', to:'NO', d:'OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'19:00-21:30', a:'CONV-1'},
+  {c:'ELT', s:'7, 8', sg:'ELT449', g:'N1', n:'ELECTRONICA DE POTENCIA', to:'NO', d:'OLIVERA DONAIRE CARLOS A', dia:'Jue', h:'21:30-22:15', a:'CONV-1'},
+  {c:'ELT', s:'7, 8', sg:'IEE446', g:'N1', n:'TALLER AUTOMATIZACION SIPES VI', to:'NO', d:'QUIROZ BRUNO ALI', dia:'Sab', h:'13:00-13:45', a:'LA-AUT'},
+  {c:'ELT', s:'7, 8', sg:'IEE446', g:'N1', n:'TALLER AUTOMATIZACION SIPES VI', to:'NO', d:'QUIROZ BRUNO ALI', dia:'Sab', h:'13:45-17:15', a:'LA-AUT'},
+  {c:'ELT', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', to:'NO', d:'QUIROZ BRUNO ALI', dia:'Sab', h:'08:00-10:30', a:'LA-AUT'},
+  {c:'ELT', s:'7, 8', sg:'ATI444', g:'T1', n:'AUTOMATIZACION DE PROCESOS II', to:'NO', d:'QUIROZ BRUNO ALI', dia:'Sab', h:'10:30-12:15', a:'LA-AUT'},
+  {c:'ELT', s:'8', sg:'GIE442', g:'N1', n:'SEMINARIO DE GRADO', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Vie', h:'18:00-21:30', a:'LA-TEL'},
+  {c:'ELT', s:'8', sg:'GIE442', g:'N1', n:'SEMINARIO DE GRADO', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Vie', h:'21:30-22:15', a:'LA-TEL'},
+  {c:'ELT', s:'8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
+  {c:'ELT', s:'8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
+  {c:'ELT', s:'8', sg:'GIE222', g:'M1', n:'INGLES II', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Lun', h:'08:00-11:15', a:'CONV-6'},
+  {c:'ELT', s:'8', sg:'GIE222', g:'M1', n:'INGLES II', to:'NO', d:'ROJAS GONZALES JOSE CARL', dia:'Lun', h:'11:30-12:15', a:'CONV-6'},
+  {c:'RET', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'08:00-10:30', a:'LA-RED'},
+  {c:'RET', s:'3, 4', sg:'RSO221', g:'M1', n:'REDES I', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'10:30-12:15', a:'LA-RED'},
+  {c:'RET', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'18:00-21:30', a:'LT-203'},
+  {c:'RET', s:'5, 6', sg:'RSO333', g:'N1', n:'REDES III', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Vie', h:'21:30-22:15', a:'LT-203'},
+  {c:'RET', s:'5, 6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'18:00-21:30', a:'CONV-1'},
+  {c:'RET', s:'5, 6', sg:'RSO334', g:'N1', n:'SISTEMAS OPERATIVOS I', to:'NO', d:'BALCAZAR JIMENEZ CARLOS', dia:'Lun', h:'21:30-22:15', a:'CONV-1'},
+  {c:'RET', s:'5, 6', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'13:45-15:30', a:'PA-231'},
+  {c:'RET', s:'5, 6', sg:'GIO232', g:'T5', n:'IDIOMA NATIVO', to:'NO', d:'FULLA NAVA MERY', dia:'Mie', h:'16:30-18:00', a:'PA-231'},
+  {c:'RET', s:'6', sg:'IER334', g:'M1', n:'TALLER DE TELECOMUNI. SIPES IV', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:00-08:45', a:'LA-TEL'},
+  {c:'RET', s:'6', sg:'IER334', g:'M1', n:'TALLER DE TELECOMUNI. SIPES IV', to:'NO', d:'PATIÑO ANDIA HERMAN LUIS', dia:'Sab', h:'08:45-12:15', a:'LA-TEL'},
+  {c:'RET', s:'6, 7', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', to:'NO', d:'ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'18:00-21:30', a:'PA-240'},
+  {c:'RET', s:'6, 7', sg:'ELT338', g:'N1', n:'MICROPROCESADORES', to:'NO', d:'ZARATE ARANCIBIA PABLO C', dia:'Jue', h:'21:30-22:15', a:'PA-240'},
+  {c:'RET', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'18:00-20:30', a:'OF-ELT'},
+  {c:'RET', s:'7', sg:'GIE431', g:'N1', n:'METODOS DE INVESTIGACION', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Mar', h:'20:45-22:15', a:'OF-ELT'},
+  {c:'RET', s:'7, 8', sg:'RSO447', g:'N1', n:'REDES V', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Jue', h:'18:00-20:30', a:'LT-202'},
+  {c:'RET', s:'7, 8', sg:'RSO447', g:'N1', n:'REDES V', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Jue', h:'20:45-21:30', a:'LT-202'},
+  {c:'RET', s:'7, 8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'18:00-20:30', a:'LA-RED'},
+  {c:'RET', s:'7, 8', sg:'RSO448', g:'N1', n:'SEGURIDAD EN REDES', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Lun', h:'20:45-22:15', a:'LA-RED'},
+  {c:'RET', s:'8', sg:'IER446', g:'N1', n:'TALLER DE SEGURIDAD SIPES VI', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'18:00-18:45', a:'CC1'},
+  {c:'RET', s:'8', sg:'IER446', g:'N1', n:'TALLER DE SEGURIDAD SIPES VI', to:'NO', d:'BANEGAS SUAREZ GLOVER AR', dia:'Mar', h:'19:00-21:30', a:'CC1'},
+  {c:'RET', s:'8', sg:'GIE442', g:'N4', n:'SEMINARIO DE GRADO', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Jue', h:'18:00-21:30', a:'PA-223'},
+  {c:'RET', s:'8', sg:'GIE442', g:'N4', n:'SEMINARIO DE GRADO', to:'NO', d:'ANDIA CORDERO JULIO', dia:'Jue', h:'21:30-22:15', a:'PA-223'}
 ];
 
 // Corrección de MAT111 RET → día Jueves (no Sábado)
@@ -635,28 +544,13 @@ function renderCard(c) {
   const sessCount = sessions.length;
   const carreraColor = CARRERAS[c.c].color;
 
-  // ===== Detección de MATERIA INTENSIVA =====
-  // Criterio: 3+ sesiones unificadas en el bloque (teoría+lab+práctica)
-  //   o sesión única con duración ≥ 4 horas (240 min)
+  // ===== Detección de MATERIA INTENSIVA — basada en campo TO oficial =====
+  // TO (Tipo de Oferta) del PDF oficial:
+  //   NO / ON = Normal (no intensiva)
+  //   IN / NI / IR = Intensiva
   const isElective = c.s === 'Elec.';
-  let isIntensive = sessCount >= 3;
-  if (!isIntensive && sessCount === 1) {
-    const [start, end] = sessions[0].h.split('-');
-    const [sh, sm] = start.split(':').map(Number);
-    const [eh, em] = end.split(':').map(Number);
-    const dur = (eh*60 + em) - (sh*60 + sm);
-    if (dur >= 240) isIntensive = true;
-  }
-  // Caso especial: 2 sesiones que suman ≥ 6 horas (bloques largos tipo taller)
-  if (!isIntensive && sessCount === 2) {
-    const totalMin = sessions.reduce((sum, s) => {
-      const [st, en] = s.h.split('-');
-      const [sh, sm] = st.split(':').map(Number);
-      const [eh, em] = en.split(':').map(Number);
-      return sum + ((eh*60+em) - (sh*60+sm));
-    }, 0);
-    if (totalMin >= 360) isIntensive = true;  // 6+ horas
-  }
+  const to = (c.to || 'NO').toUpperCase();
+  const isIntensive = (to === 'IN' || to === 'NI' || to === 'IR');
   const intensiveClass = isIntensive
     ? (isElective ? 'card-intensive-elective' : 'card-intensive')
     : 'bg-white';
@@ -735,26 +629,10 @@ function populateDocenteFilter() {
 }
 
 function isCardIntensive(c) {
-  // Replica exacta de la lógica usada en renderCard()
-  const sessCount = c.sessions.length;
-  let isIntensive = sessCount >= 3;
-  if (!isIntensive && sessCount === 1) {
-    const [start, end] = c.sessions[0].h.split('-');
-    const [sh, sm] = start.split(':').map(Number);
-    const [eh, em] = end.split(':').map(Number);
-    const dur = (eh*60 + em) - (sh*60 + sm);
-    if (dur >= 240) isIntensive = true;
-  }
-  if (!isIntensive && sessCount === 2) {
-    const totalMin = c.sessions.reduce((sum, s) => {
-      const [st, en] = s.h.split('-');
-      const [sh, sm] = st.split(':').map(Number);
-      const [eh, em] = en.split(':').map(Number);
-      return sum + ((eh*60+em) - (sh*60+sm));
-    }, 0);
-    if (totalMin >= 360) isIntensive = true;
-  }
-  return isIntensive;
+  // Usa el campo TO oficial del PDF:
+  //   NO / ON = Normal · IN / NI / IR = Intensiva
+  const to = (c.to || 'NO').toUpperCase();
+  return (to === 'IN' || to === 'NI' || to === 'IR');
 }
 
 function cardMatchesFilters(c) {
@@ -944,3 +822,4 @@ bindEvents();
 </script>
 </body>
 </html>
+
